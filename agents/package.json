@@ -39,12 +39,13 @@
     "node": ">=20.0.0"
   },
   "optionalDependencies": {
-    "@modelcontextprotocol/sdk": "^1.27.1"
+    "@modelcontextprotocol/sdk": "^1.32.1"
   },
   "overrides": {
     "body-parser": "^2.3.0",
     "express-rate-limit": "^8.5.1",
     "qs": "^6.16.0",
-    "langsmith": "^0.6.3"
+    "langsmith": "^0.6.3",
+    "proxy-addr": "^2.0.8"
   }
 }
