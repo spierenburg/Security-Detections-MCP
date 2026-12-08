@@ -1,0 +1,17 @@
+--- a/dist/gateways/stdioToStatefulStreamableHttp.js
++++ b/dist/gateways/stdioToStatefulStreamableHttp.js
+@@ -219,6 +219,14 @@
+                 // A rejected HTTP request is recoverable; actual transport closure
+                 // and child failure have their own cleanup paths.
+             };
++            // An initialize the SDK rejects (406/415/400) returns before a
++            // session id is assigned, so no idle timer or DELETE can ever reach
++            // its child. Stop the child once that response has closed.
++            res.once('close', () => {
++                if (transport.sessionId === undefined) {
++                    stopChild('initialize rejected before session creation');
++                }
++            });
+         }
+         else if (sessionId) {
+             // A session id we no longer hold: terminated by DELETE, reaped by
