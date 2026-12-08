@@ -25,8 +25,8 @@ RUN npm ci \
 FROM node:22-alpine
 
 # supergateway --stateful leaks the server child of a rejected initialize
-# (406/415/400) in 4.0.0 and 4.4.0. --fuzz=0 fails the build if the pinned
-# file changes, so a version bump has to port the patch deliberately.
+# (406/415/400) in 4.0.0 and 4.4.0. --fuzz=0 fails the build when the hunk's
+# context no longer matches, so a version bump has to port the patch.
 COPY docker/supergateway-4.0.0.patch /tmp/supergateway.patch
 RUN apk add --no-cache tini wget \
  && apk add --no-cache --virtual .patch-deps patch \
