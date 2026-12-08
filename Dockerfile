@@ -25,7 +25,7 @@ RUN npm ci \
 FROM node:22-alpine
 
 RUN apk add --no-cache tini wget \
- && npm install -g supergateway@latest \
+ && npm install -g supergateway@4.0.0 \
  && mkdir -p /home/node/.cache/security-detections-mcp \
  && chown -R node:node /home/node/.cache
 

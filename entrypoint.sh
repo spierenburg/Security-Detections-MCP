@@ -57,9 +57,13 @@ case "$TRANSPORT" in
     ;;
   http|streamableHttp|streamable)
     echo "[entrypoint] starting supergateway streamableHttp on :$PORT$HTTP_PATH" >&2
+    # --stateful: one server child per MCP session, reused across requests and
+    # reaped after 30 min idle (supergateway default). Stateless mode spawns a
+    # child per POST and never reaps one that leaves a request unanswered.
     exec supergateway \
       --stdio "security-detections-mcp" \
       --outputTransport streamableHttp \
+      --stateful \
       --port "$PORT" \
       --streamableHttpPath "$HTTP_PATH" \
       --healthEndpoint "$HEALTH_PATH"
